@@ -17,6 +17,7 @@ cette API si le dossier est présent (voir la fin du fichier).
 import os
 import sys
 import logging
+import secrets
 from decimal import Decimal
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -37,12 +38,12 @@ FRONTEND_DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "
 FRONTEND_DIST = os.path.abspath(FRONTEND_DIST)
 
 app = Flask(__name__, static_folder=FRONTEND_DIST if os.path.isdir(FRONTEND_DIST) else None)
-app.secret_key = os.getenv("DASHBOARD_SECRET_KEY", "dev-only-change-me")
+app.secret_key = os.getenv("FLASK_SECRET_KEY") or secrets.token_hex(32)
 
 # En dev, le frontend (Vite, http://localhost:5173) et l'API (http://localhost:5050)
 # tournent sur deux ports différents : CORS est nécessaire. En prod (fichiers React
 # servis directement par Flask), ça reste inoffensif.
-CORS(app, resources={r"/api/*": {"origins": "*"}})
+CORS(app, resources={r"/api/*": {"origins": [origin.strip() for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if origin.strip()]}})
 
 AVENANT_TYPES = [
     "Changement adresse",

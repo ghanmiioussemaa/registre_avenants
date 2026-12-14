@@ -49,3 +49,7 @@ cd frontend && npm run build
 cd ../backend && python dashboard/dashboard_app.py
 ```
 Tout tourne alors sur **http://localhost:5050**.
+
+## Security and local configuration
+
+Copy `backend/.env.example` to `backend/.env`, set your own local database credentials and API keys, and use a dedicated database account with only the necessary privileges. Never commit real credentials, email contents or customer records. The dashboard is a local development prototype without production authentication; do not expose it publicly or connect real customer data without appropriate authorization and security controls. Set a strong random `FLASK_SECRET_KEY` if a stable session key is needed. Cross-origin access defaults to the local Vite development server. Rotate any credentials previously committed; removing them from the latest version does not remove Git history.

@@ -2,7 +2,7 @@ import os
 import logging
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '.env'))
 
 logger = logging.getLogger("MailAI")
 
@@ -23,7 +23,7 @@ IMAP_PORT = int(_clean_env(os.getenv("IMAP_PORT")) or 993)
 GROQ_API_KEY = _clean_env(os.getenv("GROQ_API_KEY"))
 
 if GROQ_API_KEY:
-    logger.info(f"GROQ_API_KEY chargée depuis .env (se termine par ...{GROQ_API_KEY[-4:]})")
+    logger.info("GROQ_API_KEY configurée.")
 else:
     logger.warning(
         "GROQ_API_KEY absente ou vide après lecture du fichier .env. "
@@ -60,9 +60,9 @@ for folder in [EMAIL_FOLDER, ATTACHMENT_FOLDER, JSON_FOLDER, PDF_FOLDER, LOG_FOL
 EMAIL_BATCH_SIZE = int(_clean_env(os.getenv("EMAIL_BATCH_SIZE")) or 1)
 
 MYSQL_CONFIG = {
-    "host": "localhost",
-    "user": "IIA1",         
-    "password": "Oussema123", 
-    "database": "mail_agent_db",
+    "host": _clean_env(os.getenv("MYSQL_HOST")) or "localhost",
+    "user": _clean_env(os.getenv("MYSQL_USER")) or "mail_agent",
+    "password": os.getenv("MYSQL_PASSWORD"),
+    "database": _clean_env(os.getenv("MYSQL_DATABASE")) or "mail_agent_db",
     "charset": "utf8mb4"
 }
